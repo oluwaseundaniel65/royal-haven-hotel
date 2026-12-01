@@ -136,38 +136,127 @@ function prevofferSlide() {
 setInterval(nextofferSlide, 3000);
 
 
-let videos = ["promotion.mp4", "love.mp4.mp4"];
-let currentvideo = 0;
 
-let video = document.querySelector (".slide");
+const videoSlide = document.querySelectorAll(".video-slide");
 
-let nextbtn = document.querySelector (".next-button");
+let CurrentVideo = 0;
 
-let prevbtn = document.querySelector (".prev-button");
+function showVideo(index) {
 
- nextbtn.addEventListener ("click", function () {currentvideo++; if(currentvideo >= videos.length) {currentvideo = 0;} 
- video.src = videos [currentvideo];
+    videoSlide.forEach(function(video) {
+        video.classList.remove("active");
+        video.pause();
+        video.currenttime = 0;
+    });
+    videoSlide[index].classList.add("active");
+}
+function nextvideo() {
+
+  CurrentVideo++;
+
+    if (CurrentVideo >= videoSlide.length) {
+        CurrentVideo = 0;
+        video.src = videos [CurrentVideo];
  video.play();
-});
-
-prevbtn.addEventListener ("click", function () {currentvideo--; if (currentvideo < 0) {currentvideo = videos.length - 1;} 
-video.src = videos [currentvideo];
-video.play ();
-});
-
-
-
-   
-
-function prevofferSlide() {
-
-    offerCurrentSlide--;
-
-    if (offerCurrentSlide < 0) {
-        offerCurrentSlide = offerSlides.length - 1;
     }
 
-    showofferSlide(offerCurrentSlide);
+   showVideo(CurrentVideo);
+}
+function prevvideo() {
+
+    CurrentVideo--;
+
+    if (CurrentVideo < 0) {
+        CurrentVideo = videoSlide.length - 1;
+        video.src = videos [CurrentVideo];
+ video.play();
+    }
+
+   showVideo(CurrentVideo);
+
+}
+
+showVideo(0)
+setInterval(nextofferSlide, 3000);
+
+let room = "deluxe";
+switch (room) {
+    case "standard": 
+    console.log("standardroom: ₦45,000");
+    break;
+    case "deluxe":
+        console.log("deluxeroom: ₦65,000");
+    break;
+    case "executive":
+        console.log("executive suite: ₦100,000");
+    break;
+    case "presidential":
+        console.log("presidential suite: ₦200,000");
+    break;
+    case "family":
+        console.log("familyroom: ₦80,000");
+    break;
+    case "honeymoon":
+        console.log("honeymoon suite: ₦150,000");
+    break;
+    default:
+        console.log ("room type and amount not available ")
+}
+
+let payment = "opay";
+switch (payment) {
+    case "banktrnsfer":
+        console.log ("bank transfer");
+        break;
+        case "opay":
+        console.log ("opay");
+        break;
+        case "cash":
+            console.log ("cash");
+            break;
+            default:
+                console.log ("payment type not available ")
+
 }
 
 
+
+
+for (let z = 1; z <= 5; z++) {
+    console.log (z);
+}
+for ( let h = 1; h <= 10; h++) {
+    console.log ("room " + h)
+}
+
+for (let d = 1; d <= 5; d++ ) {
+    console.log ("standardroom night " + d)
+}
+
+let night = 1;
+while (night <= 5) {
+    console.log ("number of night " + night);
+    night++;
+}
+let Night = 1;
+do { console.log ("number of night " +Night);
+    Night++;
+   
+
+} while (Night <= 5);
+
+let rooms = ["standard", "deluxe", "executive", "presidential suite" ,"family","honeymoon suite"];
+rooms [0] = "standard love";
+console.log (rooms);
+
+console.log (rooms [2]);
+
+let roomss = ["standard", "deluxe", "executive", "presidential suite" ,"family","honeymoon suite"];
+for (let i = 0; i <=5; i++) {
+    console.log (roomss[i]);
+}
+
+   
+
+
+   

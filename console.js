@@ -121,3 +121,24 @@ function prevSlide() {
 
 
 setInterval(nextSlide, 4000);
+
+
+
+let videos = ["promotion.mp4", "love.mp4.mp4"];
+let currentvideo = 0;
+
+let video = document.querySelector (".video-slide");
+
+let nextbtn = document.querySelector (".next-button");
+
+let prevbtn = document.querySelector (".prev-button");
+
+ nextbtn.addEventListener ("click", function () {currentvideo++; if(currentvideo >= videos.length) {currentvideo = 0;} 
+ video.src = videos [currentvideo];
+ video.play();
+});
+
+prevbtn.addEventListener ("click", function () {currentvideo--; if (currentvideo < 0) {currentvideo = videos.length - 1;} 
+video.src = videos [currentvideo];
+video.play ();
+});
